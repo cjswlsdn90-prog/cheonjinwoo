@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABYSS | Beyond The Waves - 바다 탐험 및 해양 보호</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Montserrat (Display) & Noto Sans KR (Korean Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* 기본 폰트 및 커스텀 변수 설정 */
+    :root {
+      --bg-surface-top: #1B6CA8;
+      --bg-surface-mid: #0F3460;
+      --bg-deep: #0A1128;
+      --bg-abyss: #050914;
+      --accent-cyan: #38BDF8;
+      --accent-mint: #2DD4BF;
+      --glow-light: #E0F2FE;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: var(--bg-abyss);
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
+    }
+
+    /* 전체 배경 심해 그라데이션 (수면 -> 심연) */
+    .ocean-gradient-bg {
+      background: linear-gradient(
+        180deg,
+        #1B6CA8 0%,
+        #134E8E 12%,
+        #0F3460 26%,
+        #0B2144 45%,
+        #08142E 70%,
+        #050914 100%
+      );
+    }
+
+    /* 수면에서 쏟아지는 빛줄기 (God Rays) 애니메이션 */
+    .god-rays {
+      position: absolute;
+      top: -10%;
+      left: 10%;
+      width: 80%;
+      height: 750px;
+      background: radial-gradient(ellipse at 50% 0%, rgba(186, 230, 253, 0.35) 0%, rgba(56, 189, 248, 0.12) 45%, transparent 75%);
+      pointer-events: none;
+      transform-origin: top center;
+      animation: raySway 9s ease-in-out infinite alternate;
+    }
+
+    .god-ray-beam {
+      position: absolute;
+      top: 0;
+      width: 140px;
+      height: 680px;
+      background: linear-gradient(180deg, rgba(224, 242, 254, 0.25) 0%, rgba(56, 189, 248, 0.05) 60%, transparent 100%);
+      transform: skewX(-22deg);
+      filter: blur(18px);
+      pointer-events: none;
+    }
+
+    @keyframes raySway {
+      0% { transform: scaleX(0.96) skewX(-2deg); opacity: 0.85; }
+      100% { transform: scaleX(1.04) skewX(2deg); opacity: 1; }
+    }
+
+    /* 달빛 / 수면 태양 발광 효과 */
+    .sun-moon-glow {
+      box-shadow:
+        0 0 55px 15px rgba(224, 242, 254, 0.55),
+        0 0 110px 45px rgba(56, 189, 248, 0.35),
+        0 0 180px 80px rgba(45, 212, 191, 0.15);
+    }
+
+    /* Glassmorphism 버튼 및 카드 스타일 (SPACED 시안 계승) */
+    .glass-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(8px);
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .glass-btn:hover {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: rgba(56, 189, 248, 0.65);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .glass-btn-outline {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transition: all 0.3s ease;
+    }
+
+    .glass-btn-outline:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.45);
+      transform: translateY(-2px);
+    }
+
+    /* 3x2 핵심 주제 카드 호버 글로우 */
+    .feature-card {
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(56, 189, 248, 0.12);
+      backdrop-filter: blur(6px);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .feature-card:hover {
+      background: rgba(15, 34, 68, 0.65);
+      border-color: rgba(56, 189, 248, 0.5);
+      box-shadow: 0 12px 32px -8px rgba(56, 189, 248, 0.25);
+      transform: translateY(-6px);
+    }
+
+    .feature-card:hover .icon-box {
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.55);
+      transform: scale(1.06);
+    }
+
+    /* 플랑크톤 / 빛 입자 파티클 애니메이션 */
+    .plankton {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, #E0F2FE 0%, #38BDF8 60%, transparent 100%);
+      pointer-events: none;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.8);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.75;
+      }
+      80% {
+        opacity: 0.5;
+      }
+      100% {
+        transform: translateY(-160px) translateX(25px) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    /* 고래 및 다이버 부드러운 유영 애니메이션 */
+    @keyframes swimSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+
+    .animate-swim {
+      animation: swimSlow 6s ease-in-out infinite;
+    }
+
+    /* 수심 슬라이더 커스텀 디자인 */
+    input[type="range"].depth-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(255, 255, 255, 0.15);
+      height: 6px;
+      border-radius: 999px;
+      outline: none;
+    }
+
+    input[type="range"].depth-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #38BDF8;
+      border: 3px solid #E0F2FE;
+      box-shadow: 0 0 16px #38BDF8;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    input[type="range"].depth-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.18);
+    }
+
+    /* 스크롤 등장 애니메이션용 클래스 */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="ocean-gradient-bg relative selection:bg-sky-400 selection:text-slate-950">
+
+  <!-- 배경 부유물(발광 플랑크톤) 컨테이너 -->
+  <div id="plankton-container" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+
+  <!-- =========================================================
+       1. 상단 네비게이션 바 (GNB)
+  ========================================================== -->
+  <header class="relative z-30 w-full">
+    <nav class="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
+      <!-- 브랜드 로고 (SPACED 스타일의 넓은 자간) -->
+      <a href="#" class="font-display text-xl md:text-2xl font-bold tracking-[0.28em] text-white flex items-center gap-2 group">
+        <span class="w-2.5 h-2.5 rounded-full bg-sky-300 shadow-[0_0_12px_#38BDF8] group-hover:scale-125 transition-transform"></span>
+        ABYSS
+      </a>
+
+      <!-- 데스크톱 메뉴 -->
+      <div class="hidden md:flex items-center space-x-8 text-[13px] font-medium text-sky-100/80">
+        <a href="#zones" class="hover:text-white transition-colors">수심층</a>
+        <a href="#topics" class="hover:text-white transition-colors">핵심주제</a>
+        <a href="#story" class="hover:text-white transition-colors">미지의 바다</a>
+        <a href="#simulator" class="hover:text-white transition-colors">심해탐험</a>
+        <a href="#action" class="hover:text-white transition-colors">보호활동</a>
+      </div>
+
+      <!-- 우측 CTA 버튼 -->
+      <div class="flex items-center gap-3">
+        <a href="#simulator" class="glass-btn px-4 py-2 rounded-[3px] font-display text-[11px] font-semibold tracking-[0.14em] uppercase text-white">
+          탐험 시작
+        </a>
+        <!-- 모바일 메뉴 토글 버튼 -->
+        <button id="mobile-menu-btn" aria-label="메뉴 열기" class="md:hidden p-2 rounded text-sky-100 hover:bg-white/10">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- 모바일 드롭다운 메뉴 -->
+    <div id="mobile-menu" class="hidden md:hidden mx-6 p-4 rounded-lg bg-slate-900/90 border border-sky-400/20 backdrop-blur-md space-y-3 text-sm text-sky-100">
+      <a href="#zones" class="block py-1.5 hover:text-sky-300">수심층 안내</a>
+      <a href="#topics" class="block py-1.5 hover:text-sky-300">핵심 주제 6가지</a>
+      <a href="#story" class="block py-1.5 hover:text-sky-300">미지의 바다</a>
+      <a href="#simulator" class="block py-1.5 hover:text-sky-300">수심 탐험 시뮬레이터</a>
+      <a href="#action" class="block py-1.5 hover:text-sky-300">해양 보호 실천</a>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       2. 히어로 섹션 (Hero Section)
+  ========================================================== -->
+  <section class="relative z-10 pt-8 md:pt-14 pb-0 overflow-hidden">
+    <!-- 수면 빛줄기 효과 -->
+    <div class="god-rays"></div>
+    <div class="god-ray-beam left-[22%]"></div>
+    <div class="god-ray-beam left-[48%] opacity-70" style="width: 190px;"></div>
+    <div class="god-ray-beam left-[70%] opacity-50" style="width: 110px;"></div>
+
+    <div class="max-w-6xl mx-auto px-6 relative z-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-8">
+        <!-- 좌측 텍스트 & 버튼 (SPACED 시안 좌측 배치 계승) -->
+        <div class="lg:col-span-6 text-left pt-4 pb-10 lg:pb-24">
+          <p class="font-display text-xs md:text-sm font-medium tracking-[0.2em] uppercase text-sky-300 mb-3 flex items-center gap-2">
+            <span class="inline-block w-6 h-[1px] bg-sky-300"></span>
+            The Deep Ocean Project
+          </p>
+          <h1 class="font-display text-4xl sm:text-5xl md:text-[62px] font-extralight leading-[1.12] tracking-tight text-white mb-5">
+            Beyond The <br />
+            <span class="font-normal text-transparent bg-clip-text bg-gradient-to-r from-white via-sky-200 to-teal-200">
+              Waves
+            </span>
+          </h1>
+          <p class="text-sky-100/80 text-sm md:text-base leading-relaxed max-w-md mb-8 font-light">
+            푸른 파도 아래 숨겨진 경이로운 심해의 세계로 떠나보세요. 
+            지구 생명의 근원인 바다의 신비를 탐구하고, 우리가 지켜야 할 푸른 미래를 이야기합니다.
+          </p>
+
+          <!-- CTA 버튼 그룹 -->
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="#simulator" class="glass-btn px-6 py-3.5 rounded-[3px] font-display text-xs font-semibold tracking-[0.14em] uppercase text-white">
+              탐험 시작하기
+            </a>
+            <a href="#topics" class="glass-btn-outline px-6 py-3.5 rounded-[3px] font-display text-xs font-medium tracking-[0.14em] uppercase text-sky-100">
+              주제 살펴보기
+            </a>
+          </div>
+        </div>
+
+        <!-- 우측/중앙 발광 수면 태양 & 고래·다이버 일러스트 -->
+        <div class="lg:col-span-6 relative h-[320px] sm:h-[380px] flex items-center justify-center">
+          <!-- 빛나는 수면의 달/태양 원형 그래픽 -->
+          <div class="w-40 h-40 sm:w-48 sm:h-48 rounded-full bg-[#E0F2FE] sun-moon-glow relative flex items-center justify-center">
+            <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-white/80 blur-[2px]"></div>
+          </div>
+
+          <!-- 유영하는 혹등고래와 다이버 실루엣 SVG -->
+          <svg class="absolute inset-0 w-full h-full animate-swim pointer-events-none" viewBox="0 0 500 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- 혹등고래 실루엣 -->
+            <path d="M125 185C155 155 215 148 268 168C302 180 330 195 358 188C372 184 385 170 395 162C392 178 386 192 376 200C388 206 402 214 412 224C394 222 376 214 362 206C325 220 272 226 220 218C198 232 175 256 155 268C162 248 174 228 185 214C152 208 122 198 115 191C112 188 118 189 125 185Z" fill="#071329"/>
+            <!-- 고래 배 주름 디테일 -->
+            <path d="M150 202C180 210 215 212 245 208" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+            <path d="M162 207C188 214 218 215 242 212" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+            
+            <!-- 빛을 향해 헤엄치는 다이버 실루엣 -->
+            <g transform="translate(310, 105) rotate(-18)">
+              <!-- 산소통 -->
+              <rect x="14" y="6" width="16" height="6" rx="3" fill="#071329"/>
+              <!-- 몸통 & 머리 -->
+              <circle cx="38" cy="12" r="5" fill="#071329"/>
+              <path d="M10 14L33 13L31 20L10 19Z" fill="#071329"/>
+              <!-- 오리발 -->
+              <path d="M10 15L-4 11L-2 16L10 17Z" fill="#071329"/>
+              <path d="M10 18L-3 23L-1 18L10 18Z" fill="#071329"/>
+              <!-- 손전등 빛줄기 -->
+              <polygon points="43,13 95,0 95,28" fill="url(#flashlightGrad)" opacity="0.45"/>
+            </g>
+
+            <!-- 작은 물고기 떼 실루엣 -->
+            <g fill="#071329" opacity="0.85">
+              <path d="M95 120C102 116 110 118 115 120C110 122 102 124 95 120ZM95 120L90 116V124L95 120Z"/>
+              <path d="M115 108C121 105 127 106 131 108C127 110 121 111 115 108ZM115 108L111 105V111L115 108Z"/>
+              <path d="M82 134C88 131 94 132 98 134C94 136 88 137 82 134ZM82 134L78 131V137L82 134Z"/>
+              <path d="M128 128C133 125 138 126 142 128C138 130 133 131 128 128ZM128 128L125 125V131L128 128Z"/>
+            </g>
+
+            <defs>
+              <linearGradient id="flashlightGrad" x1="43" y1="13" x2="95" y2="13" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#E0F2FE"/>
+                <stop offset="1" stop-color="#38BDF8" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- 히어로 하단 해저 지형 & 산호/해초 실루엣 경계선 -->
+    <div class="relative w-full -mt-12 md:-mt-16 z-20 pointer-events-none">
+      <svg class="w-full h-24 sm:h-32 md:h-40 block" viewBox="0 0 1440 160" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- 뒤쪽 완만한 심해 능선 -->
+        <path d="M0 95C240 55 420 125 720 85C1020 45 1220 105 1440 75V160H0V95Z" fill="#0A1935" opacity="0.7"/>
+        <!-- 앞쪽 가장 어두운 해저 실루엣 -->
+        <path d="M0 115C190 145 380 80 640 110C900 140 1160 75 1440 108V160H0V115Z" fill="#071024"/>
+        <!-- 해초 및 산호 실루엣 포인트 -->
+        <path d="M260 125C255 105 268 90 262 72M268 126C275 108 265 95 274 80M1120 112C1115 92 1128 78 1122 60M1130 114C1138 98 1130 84 1136 70" stroke="#071024" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. 수심 구역 안내 바 (Partner Logos 영역 대체)
+  ========================================================== -->
+  <section id="zones" class="relative z-20 bg-[#071024] border-b border-sky-400/10 py-8">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+        <div class="px-4 py-3 rounded-lg bg-white/[0.02] border border-white/[0.05] hover:border-sky-400/30 transition-colors">
+          <div class="font-display text-xs tracking-[0.18em] text-sky-300/70 uppercase">Epipelagic</div>
+          <div class="text-sm md:text-base font-medium text-white/80 mt-0.5">표해수층 · 0~200m</div>
+        </div>
+        <div class="px-4 py-3 rounded-lg bg-white/[0.02] border border-white/[0.05] hover:border-sky-400/30 transition-colors">
+          <div class="font-display text-xs tracking-[0.18em] text-sky-300/70 uppercase">Mesopelagic</div>
+          <div class="text-sm md:text-base font-medium text-white/80 mt-0.5">중층 · 200~1,000m</div>
+        </div>
+        <div class="px-4 py-3 rounded-lg bg-white/[0.02] border border-white/[0.05] hover:border-sky-400/30 transition-colors">
+          <div class="font-display text-xs tracking-[0.18em] text-sky-300/70 uppercase">Bathypelagic</div>
+          <div class="text-sm md:text-base font-medium text-white/80 mt-0.5">점심해층 · 1,000~4,000m</div>
+        </div>
+        <div class="px-4 py-3 rounded-lg bg-white/[0.02] border border-white/[0.05] hover:border-sky-400/30 transition-colors">
+          <div class="font-display text-xs tracking-[0.18em] text-sky-300/70 uppercase">Abyssopelagic</div>
+          <div class="text-sm md:text-base font-medium text-white/80 mt-0.5">심해저 · 4,000m~</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. 핵심 주제 6가지 (3x2 Icon Grid Section)
+  ========================================================== -->
+  <section id="topics" class="relative z-20 py-24 md:py-32">
+    <div class="max-w-6xl mx-auto px-6">
+      <!-- 섹션 헤더 (중앙 정렬) -->
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <p class="font-display text-xs font-semibold tracking-[0.22em] uppercase text-sky-400 mb-2">
+          Explore The Marine World
+        </p>
+        <h2 class="font-display text-2xl sm:text-3xl md:text-4xl font-light tracking-wide uppercase text-white mb-4">
+          바다를 이해하는 6가지 열쇠
+        </h2>
+        <p class="text-slate-400 text-sm leading-relaxed">
+          카드를 클릭하면 각 주제에 대한 심화 탐구 내용과 우리가 알아야 할 해양 과학 지식을 자세히 확인할 수 있습니다.
+        </p>
+      </div>
+
+      <!-- 3열 x 2행 그리드 -->
+      <div id="topics-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <!-- JavaScript로 6개 카드 동적 렌더링 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. 스토리텔링 2단 섹션 (좌측 텍스트 / 우측 원형 그래픽)
+  ========================================================== -->
+  <section id="story" class="relative z-20 py-20 md:py-28">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-16">
+        
+        <!-- 좌측 텍스트 -->
+        <div class="lg:col-span-6 reveal">
+          <p class="font-display text-xs font-semibold tracking-[0.2em] uppercase text-teal-300 mb-3">
+            The Unexplored Frontier
+          </p>
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-light text-white leading-snug mb-6">
+            지구의 70%를 덮은 바다,<br />
+            <span class="font-semibold text-sky-300">아직 5%만 알려진 미지의 세계</span>
+          </h2>
+          <div class="space-y-4 text-slate-300/85 text-sm md:text-base leading-relaxed font-light">
+            <p>
+              인류는 달과 화성의 표면 지도를 정밀하게 그려냈지만, 정작 우리가 발 딛고 사는 지구의 깊은 바닷속은 95% 이상이 미탐사 영역으로 남아 있습니다.
+            </p>
+            <p>
+              햇빛조차 닿지 않는 수천 미터 아래에는 스스로 빛을 내는 발광 생물과 뜨거운 열수 분출구 생태계가 존재합니다. 바다는 지구의 온도를 조절하고 산소의 절반 이상을 만들어내는 거대한 생명 유지 장치입니다.
+            </p>
+          </div>
+
+          <!-- 주요 통계 수치 -->
+          <div class="grid grid-cols-3 gap-4 mt-8 pt-8 border-t border-white/10">
+            <div>
+              <div class="font-display text-2xl md:text-3xl font-semibold text-sky-300">71%</div>
+              <div class="text-xs text-slate-400 mt-1">지구 표면 바다 비율</div>
+            </div>
+            <div>
+              <div class="font-display text-2xl md:text-3xl font-semibold text-teal-300">50%+</div>
+              <div class="text-xs text-slate-400 mt-1">지구 산소 생산 기여</div>
+            </div>
+            <div>
+              <div class="font-display text-2xl md:text-3xl font-semibold text-indigo-300">11,034m</div>
+              <div class="text-xs text-slate-400 mt-1">마리아나 해구 최대 수심</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 우측 원형 그래픽 (SPACED 시안의 보라색 행성 + 우주비행사 오마주) -->
+        <div class="lg:col-span-6 flex items-center justify-center reveal">
+          <div class="relative w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96 flex items-center justify-center">
+            <!-- 외곽 은은한 오라 -->
+            <div class="absolute inset-0 rounded-full bg-sky-500/10 blur-2xl"></div>
+            
+            <!-- 원형 심해 해류/행성 그래픽 SVG -->
+            <svg class="w-full h-full drop-shadow-[0_0_35px_rgba(56,189,248,0.28)]" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="oceanSphere" x1="60" y1="40" x2="340" y2="360" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38BDF8"/>
+                  <stop offset="50%" stop-color="#1D4ED8"/>
+                  <stop offset="100%" stop-color="#0F172A"/>
+                </linearGradient>
+                <clipPath id="sphereClip">
+                  <circle cx="200" cy="200" r="145"/>
+                </clipPath>
+              </defs>
+
+              <!-- 메인 원형 바다 행성 -->
+              <circle cx="200" cy="200" r="145" fill="url(#oceanSphere)"/>
+              
+              <!-- 원 내부의 해류 물결 패턴 -->
+              <g clip-path="url(#sphereClip)" opacity="0.35">
+                <path d="M40 130C110 105 180 155 260 125C310 105 350 130 380 120V165C320 185 250 145 180 170C120 190 70 165 40 175V130Z" fill="#BAE6FD"/>
+                <path d="M30 215C105 190 195 245 275 210C325 190 360 215 390 205V255C330 275 245 230 175 258C115 280 65 250 30 265V215Z" fill="#2DD4BF"/>
+                <path d="M50 290C125 270 205 315 295 285V350H50V290Z" fill="#0284C7"/>
+              </g>
+
+              <!-- 우측 상단 빛나는 발광 해파리/진주 포인트 -->
+              <circle cx="295" cy="92" r="14" fill="#E0F2FE" class="animate-pulse"/>
+              <circle cx="295" cy="92" r="32" fill="#38BDF8" opacity="0.25"/>
+
+              <!-- 중앙 하단 잠수부 실루엣 (시안의 우주비행사 구도 재해석) -->
+              <g transform="translate(168, 225)">
+                <!-- 잠수부 헬멧 & 상체 -->
+                <circle cx="32" cy="24" r="14" fill="#050914"/>
+                <rect x="23" y="19" width="18" height="9" rx="4" fill="#38BDF8" opacity="0.6"/>
+                <path d="M14 42C14 36 22 34 32 34C42 34 50 36 50 42L53 74H11L14 42Z" fill="#050914"/>
+                <!-- 다리 & 오리발 -->
+                <path d="M16 74L12 108H26L30 74H16Z" fill="#050914"/>
+                <path d="M34 74L38 108H52L48 74H34Z" fill="#050914"/>
+                <!-- 발밑 그림자 -->
+                <ellipse cx="32" cy="112" rx="34" ry="5" fill="#030712" opacity="0.8"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. 인터랙티브 수심 탐험 시뮬레이터 (좌측 탐사선 UI / 우측 컨트롤)
+  ========================================================== -->
+  <section id="simulator" class="relative z-20 py-20 md:py-32">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-16">
+        
+        <!-- 좌측: 스마트폰/심해 탐사선 UI 카드 (SPACED 시안의 모바일 일러스트 재해석) -->
+        <div class="lg:col-span-6 flex justify-center reveal">
+          <div id="probe-screen" class="w-full max-w-[360px] rounded-[28px] p-6 border border-sky-400/30 shadow-[0_0_50px_rgba(14,165,233,0.2)] transition-all duration-700 relative overflow-hidden"
+               style="background: linear-gradient(180deg, #0284C7 0%, #0369A1 100%);">
+            
+            <!-- 상단 탐사선 상태바 -->
+            <div class="flex items-center justify-between text-[11px] font-display tracking-wider text-white/80 mb-5">
+              <span class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                PROBE LIVE
+              </span>
+              <span id="zone-badge" class="px-2.5 py-0.5 rounded-full bg-black/25 border border-white/15">
+                표해수층
+              </span>
+            </div>
+
+            <!-- 중앙 현재 수심 표시 및 생물 실루엣 비주얼 -->
+            <div class="relative h-52 rounded-2xl bg-black/20 border border-white/10 flex flex-col items-center justify-center p-4 mb-5 overflow-hidden">
+              <!-- 수심에 따른 빛의 원형 글로우 -->
+              <div id="probe-glow" class="w-28 h-28 rounded-full bg-sky-200/30 blur-xl absolute transition-all duration-700"></div>
+              
+              <!-- 대표 생물 아이콘 영역 -->
+              <div id="creature-svg" class="relative z-10 w-28 h-28 flex items-center justify-center transition-transform duration-500">
+                <!-- JS에서 수심에 맞게 교체 -->
+              </div>
+
+              <div class="relative z-10 text-center mt-1">
+                <div class="font-display text-3xl font-bold text-white tracking-tight">
+                  -<span id="depth-display">10</span>m
+                </div>
+                <div id="creature-name" class="text-xs font-medium text-sky-200 mt-0.5">
+                  흰동가리 & 산호초 군락
+                </div>
+              </div>
+            </div>
+
+            <!-- 실시간 환경 데이터 (기압, 수온, 빛 투과율) -->
+            <div class="grid grid-cols-3 gap-2.5 text-center mb-4">
+              <div class="p-2.5 rounded-xl bg-black/25 border border-white/10">
+                <div class="text-[10px] text-white/60">수압</div>
+                <div id="stat-pressure" class="font-display text-sm font-semibold text-white mt-0.5">2 atm</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-black/25 border border-white/10">
+                <div class="text-[10px] text-white/60">평균 수온</div>
+                <div id="stat-temp" class="font-display text-sm font-semibold text-white mt-0.5">24°C</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-black/25 border border-white/10">
+                <div class="text-[10px] text-white/60">햇빛 도달</div>
+                <div id="stat-light" class="font-display text-sm font-semibold text-sky-300 mt-0.5">90%</div>
+              </div>
+            </div>
+
+            <!-- 탐사선 코멘트 -->
+            <p id="probe-desc" class="text-xs text-white/85 leading-relaxed bg-black/20 p-3 rounded-xl border border-white/10">
+              따뜻한 햇빛이 풍부하게 들어와 광합성이 활발히 일어나며, 전체 해양 생물의 약 90%가 살아가는 풍요로운 구역입니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- 우측: 설명 및 수심 조작 컨트롤 -->
+        <div class="lg:col-span-6 reveal">
+          <p class="font-display text-xs font-semibold tracking-[0.2em] uppercase text-sky-400 mb-3">
+            Interactive Depth Simulator
+          </p>
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-light text-white leading-snug mb-5">
+            수심이 깊어질수록 변하는<br />
+            <span class="font-semibold text-teal-300">바다의 빛과 생명체</span>
+          </h2>
+          <p class="text-slate-300/85 text-sm md:text-base leading-relaxed font-light mb-8">
+            아래 수심 버튼을 누르거나 슬라이더를 직접 움직여 심해로 잠수해 보세요. 
+            수심에 따라 급격히 변하는 빛의 양, 수압, 그리고 극한 환경에 적응한 신비로운 생물들을 확인할 수 있습니다.
+          </p>
+
+          <!-- 수심 선택 4단계 퀵 버튼 -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-6">
+            <button type="button" data-depth="10" class="depth-preset-btn active px-3 py-2.5 rounded-lg text-xs font-medium border border-sky-400 bg-sky-400/20 text-white transition-all">
+              표층 10m
+            </button>
+            <button type="button" data-depth="500" class="depth-preset-btn px-3 py-2.5 rounded-lg text-xs font-medium border border-white/15 bg-white/5 text-slate-300 hover:border-sky-400/50 transition-all">
+              중층 500m
+            </button>
+            <button type="button" data-depth="2000" class="depth-preset-btn px-3 py-2.5 rounded-lg text-xs font-medium border border-white/15 bg-white/5 text-slate-300 hover:border-sky-400/50 transition-all">
+              점심해 2,000m
+            </button>
+            <button type="button" data-depth="6000" class="depth-preset-btn px-3 py-2.5 rounded-lg text-xs font-medium border border-white/15 bg-white/5 text-slate-300 hover:border-sky-400/50 transition-all">
+              심연 6,000m
+            </button>
+          </div>
+
+          <!-- 미세 조절 슬라이더 -->
+          <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/10">
+            <div class="flex justify-between text-xs text-slate-400 mb-3">
+              <span>수면 (0m)</span>
+              <span class="text-sky-300 font-medium">슬라이더로 수심 조절</span>
+              <span>초심해저 (6,000m)</span>
+            </div>
+            <input id="depth-range" type="range" min="0" max="6000" step="10" value="10" class="w-full depth-slider" />
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. 청소년 해양 보호 실천 배너 (Action Section)
+  ========================================================== -->
+  <section id="action" class="relative z-20 pt-10 pb-24">
+    <div class="max-w-5xl mx-auto px-6 reveal">
+      <div class="rounded-2xl p-8 md:p-12 bg-gradient-to-r from-sky-950/80 via-slate-900/90 to-teal-950/80 border border-sky-400/25 shadow-[0_0_40px_rgba(45,212,191,0.12)] text-center">
+        <p class="font-display text-xs tracking-[0.22em] uppercase text-teal-300 mb-2">
+          Save Our Blue Planet
+        </p>
+        <h3 class="text-2xl md:text-3xl font-light text-white mb-4">
+          바다를 지키는 변화, 우리의 작은 실천에서 시작됩니다
+        </h3>
+        <p class="text-slate-300/80 text-sm max-w-2xl mx-auto leading-relaxed mb-8">
+          매년 약 800만 톤 이상의 플라스틱 쓰레기가 바다로 흘러 들어갑니다. 
+          일회용 컵 대신 텀블러 사용하기, 해변 정화 활동(플로깅) 참여하기 등 고등학생인 우리도 오늘 당장 바다를 지키는 히어로가 될 수 있습니다.
+        </p>
+        <button id="pledge-btn" type="button" class="glass-btn px-7 py-3.5 rounded-[3px] font-display text-xs font-semibold tracking-[0.14em] uppercase text-white inline-flex items-center gap-2">
+          <span>해양 보호 서약 동참하기</span>
+          <span id="pledge-count" class="px-2 py-0.5 rounded bg-teal-400/20 text-teal-200 text-[11px]">128명 참여중</span>
+        </button>
+        <p id="pledge-msg" class="text-xs text-teal-300 mt-3 hidden">
+          감사합니다! 푸른 바다를 지키기 위한 당신의 약속이 기록되었습니다. 🌊
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       8. 푸터 (Footer & Bottom Horizon Silhouette)
+  ========================================================== -->
+  <footer class="relative z-20 pt-16 overflow-hidden">
+    <div class="max-w-6xl mx-auto px-6 pb-20 relative z-20">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 border-t border-white/10 pt-12">
+        <!-- 좌측 로고 및 프로젝트 설명 -->
+        <div class="md:col-span-5">
+          <a href="#" class="font-display text-xl font-bold tracking-[0.28em] text-white inline-flex items-center gap-2 mb-3">
+            <span class="w-2 h-2 rounded-full bg-sky-300 shadow-[0_0_10px_#38BDF8]"></span>
+            ABYSS
+          </a>
+          <p class="font-display text-[11px] tracking-[0.16em] uppercase text-sky-300/70 mb-3">
+            High School 1st Grade Marine Exploration Project
+          </p>
+          <p class="text-slate-400 text-xs leading-relaxed max-w-sm">
+            본 웹사이트는 고등학교 1학년 해양 탐구 및 환경 보호 프로젝트를 위해 제작되었습니다. 
+            신비로운 심해의 가치와 해양 생태계 보전의 중요성을 알립니다.
+          </p>
+        </div>
+
+        <!-- 우측 3열 링크 (SPACED 시안 하단 구성 계승) -->
+        <div class="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8 text-xs">
+          <div>
+            <h4 class="font-display font-semibold tracking-wider uppercase text-white mb-4">Explore</h4>
+            <ul class="space-y-2.5 text-slate-400">
+              <li><a href="#" class="hover:text-sky-300 transition-colors">홈으로</a></li>
+              <li><a href="#zones" class="hover:text-sky-300 transition-colors">수심 구역 안내</a></li>
+              <li><a href="#topics" class="hover:text-sky-300 transition-colors">핵심 주제 6가지</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-display font-semibold tracking-wider uppercase text-white mb-4">Interactive</h4>
+            <ul class="space-y-2.5 text-slate-400">
+              <li><a href="#story" class="hover:text-sky-300 transition-colors">미지의 바다 통계</a></li>
+              <li><a href="#simulator" class="hover:text-sky-300 transition-colors">수심 탐험 시뮬레이터</a></li>
+              <li><a href="#action" class="hover:text-sky-300 transition-colors">해양 보호 서약</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-display font-semibold tracking-wider uppercase text-white mb-4">Project Info</h4>
+            <ul class="space-y-2.5 text-slate-400">
+              <li>제작: 고등학교 1학년 프로젝트</li>
+              <li>주제: 심해 탐사 & 해양 생태</li>
+              <li>디자인: Deep Ocean Theme</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 하단 수미상관 발광 수평선 & 해저 실루엣 -->
+    <div class="relative w-full h-28 pointer-events-none">
+      <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-sky-500/20 via-blue-600/10 to-transparent blur-xl"></div>
+      <svg class="w-full h-full block" viewBox="0 0 1440 120" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 70C280 110 560 40 840 80C1120 115 1300 60 1440 85V120H0V70Z" fill="#03060E"/>
+      </svg>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       9. 핵심 주제 상세 보기 모달 (Modal)
+  ========================================================== -->
+  <div id="topic-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-2xl bg-[#0B1730] border border-sky-400/35 p-6 sm:p-8 shadow-[0_0_50px_rgba(56,189,248,0.25)] relative">
+      <button id="close-modal-btn" aria-label="모달 닫기" class="absolute top-5 right-5 text-slate-400 hover:text-white p-1">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div id="modal-tag" class="font-display text-xs tracking-[0.2em] uppercase text-sky-400 mb-2">TOPIC 01</div>
+      <h3 id="modal-title" class="text-xl sm:text-2xl font-semibold text-white mb-4">제목</h3>
+      <p id="modal-body" class="text-slate-300 text-sm leading-relaxed mb-6">상세 내용</p>
+      
+      <div class="p-4 rounded-xl bg-sky-950/50 border border-sky-400/20 mb-6">
+        <div class="text-xs font-semibold text-teal-300 mb-1">💡 탐구 핵심 포인트</div>
+        <p id="modal-point" class="text-xs text-slate-300 leading-relaxed">핵심 요약</p>
+      </div>
+
+      <div class="text-right">
+        <button id="modal-confirm-btn" type="button" class="glass-btn px-5 py-2.5 rounded-[3px] font-display text-xs uppercase tracking-wider text-white">
+          확인 완료
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JavaScript: 인터랙션, 모달, 시뮬레이터, 파티클 생성
+  ========================================================== -->
+  <script>
+    // 1. 배경 발광 플랑크톤(빛 입자) 동적 생성
+    function createPlanktonParticles() {
+      const container = document.getElementById('plankton-container');
+      const count = 28;
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'plankton';
+        const size = Math.random() * 4 + 2; // 2px ~ 6px
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${Math.random() * 100}%`;
+        dot.style.top = `${Math.random() * 100}%`;
+        dot.style.animationDuration = `${Math.random() * 10 + 8}s`;
+        dot.style.animationDelay = `${Math.random() * 6}s`;
+        container.appendChild(dot);
+      }
+    }
+
+    // 2. 핵심 주제 6가지 데이터 및 렌더링
+    const topicsData = [
+      {
+        id: '01',
+        title: '신비로운 심해 생물',
+        shortDesc: '빛이 없는 극한 환경에서 스스로 빛을 내며 살아가는 초롱아귀와 대왕오징어의 생존 전략을 알아봅니다.',
+        fullDesc: '수심 1,000m 이하의 심해는 태양빛이 전혀 닿지 않고 수압이 매우 높습니다. 이곳의 생물들은 먹이를 유인하거나 천적을 피하기 위해 몸에서 화학 반응을 일으켜 빛을 내는 "생물 발광(Bioluminescence)" 능력을 진화시켰습니다.',
+        point: '심해 생물의 약 76%가 스스로 빛을 낼 수 있으며, 주로 푸른빛이나 초록빛 파장을 사용합니다.',
+        color: 'from-sky-400 to-blue-600',
+        icon: `<svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364l-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0l-1.414-1.414M7.05 7.05L5.636 5.636M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>`
+      },
+      {
+        id: '02',
+        title: '산호초와 바다의 열대우림',
+        shortDesc: '바다 면적의 1% 미만이지만 전체 해양 생물의 25%에게 보금자리를 제공하는 산호초 생태계를 소개합니다.',
+        fullDesc: '산호초는 수많은 어류와 갑각류의 산란장이자 은신처 역할을 합니다. 하지만 최근 지구 온난화로 바닷물 수온이 상승하면서 산호가 하얗게 변해 죽어가는 "백화 현상"이 심각한 위기로 떠오르고 있습니다.',
+        point: '해수 온도가 단 1~2℃만 높아져도 산호는 공생 조류를 내보내며 백화 현상을 겪게 됩니다.',
+        color: 'from-teal-400 to-emerald-600',
+        icon: `<svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 21V11m0 0C12 7 9 5 6 5m6 6c0-4 3-6 6-6m-6 10c-3 0-5-2-5-4m5 4c3 0 5-2 5-4"/></svg>`
+      },
+      {
+        id: '03',
+        title: '해류와 지구의 기후',
+        shortDesc: '전 세계 바다를 순환하는 거대한 컨베이어 벨트, 해류가 지구의 온도를 조절하는 원리를 탐구합니다.',
+        fullDesc: '적도의 뜨거운 바닷물은 극지방으로 이동하며 열을 전달하고, 차가워진 극지방의 바닷물은 깊게 가라앉아 다시 순환합니다. 이 거대한 열염순환 덕분에 지구는 극단적인 기온 차 없이 생명체가 살기 좋은 환경을 유지합니다.',
+        point: '바다는 산업화 이후 인간이 배출한 초과 열에너지의 90% 이상을 흡수해 왔습니다.',
+        color: 'from-cyan-400 to-indigo-600',
+        icon: `<svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 15c2.5-2 5-2 7.5 0s5 2 7.5 0 3-2 3-2M3 9c2.5-2 5-2 7.5 0s5 2 7.5 0 3-2 3-2"/></svg>`
+      },
+      {
+        id: '04',
+        title: '미지의 해저 지형',
+        shortDesc: '에베레스트산보다 깊은 마리아나 해구와 해저 화산, 열수 분출구 등 역동적인 바닷속 지형을 살펴봅니다.',
+        fullDesc: '바닷속에는 육지의 산맥보다 훨씬 거대한 해령과 깊은 해구가 펼쳐져 있습니다. 특히 심해 열수 분출구 주변에서는 햇빛 없이도 황화수소를 에너지원으로 삼는 독특한 화학합성 생태계가 발견되었습니다.',
+        point: '심해 열수 분출구는 지구 초기 생명체 탄생의 비밀을 풀 수 있는 중요한 열쇠로 연구되고 있습니다.',
+        color: 'from-indigo-400 to-purple-600',
+        icon: `<svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 19l5-9 4 5 4-7 5 11H3z"/></svg>`
+      },
+      {
+        id: '05',
+        title: '해양 플라스틱과 위기',
+        shortDesc: '잘게 부서진 미세플라스틱이 해양 먹이사슬을 거쳐 다시 우리의 식탁으로 돌아오는 과정을 경고합니다.',
+        fullDesc: '바다로 유입된 플라스틱 쓰레기는 자외선과 파도에 의해 5mm 이하의 미세플라스틱으로 쪼개집니다. 플랑크톤과 작은 물고기가 이를 먹이로 착각해 섭취하면서 생태계 전체가 위협받고 있습니다.',
+        point: '태평양 한가운데에는 한반도 면적의 약 7배에 달하는 거대한 쓰레기 섬(GPGP)이 형성되어 있습니다.',
+        color: 'from-rose-400 to-orange-600',
+        icon: `<svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>`
+      },
+      {
+        id: '06',
+        title: '청소년이 실천하는 바다 보호',
+        shortDesc: '학교와 일상 속에서 고등학생이 직접 실천할 수 있는 친환경 습관과 해양 캠페인 방법을 제안합니다.',
+        fullDesc: '일회용 플라스틱 사용 줄이기, 합성섬유 세탁 시 미세섬유 저감 세탁망 쓰기, 해양 환경 보호 캠페인 알리기 등 작은 행동들이 모이면 바다를 되살리는 큰 물결이 됩니다.',
+        point: '개인 텀블러 사용만으로도 1년에 약 100개 이상의 일회용 플라스틱 컵 쓰레기를 줄일 수 있습니다.',
+        color: 'from-emerald-400 to-teal-600',
+        icon: `<svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>`
+      }
+    ];
+
+    function renderTopics() {
+      const grid = document.getElementById('topics-grid');
+      grid.innerHTML = topicsData.map((item, idx) => `
+        <div onclick="openTopicModal(${idx})" class="feature-card rounded-xl p-6 cursor-pointer flex items-start gap-4 reveal">
+          <div class="icon-box shrink-0 w-12 h-12 rounded-lg bg-gradient-to-br ${item.color} flex items-center justify-center shadow-lg transition-all duration-300">
+            ${item.icon}
+          </div>
+          <div>
+            <h3 class="text-base font-semibold text-white mb-2 flex items-center justify-between">
+              <span>${item.title}</span>
+              <span class="text-xs text-sky-400 opacity-70">↗</span>
+            </h3>
+            <p class="text-slate-400 text-xs sm:text-[13px] leading-relaxed">
+              ${item.shortDesc}
+            </p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 모달 제어
+    function openTopicModal(index) {
+      const data = topicsData[index];
+      document.getElementById('modal-tag').textContent = `TOPIC ${data.id}`;
+      document.getElementById('modal-title').textContent = data.title;
+      document.getElementById('modal-body').textContent = data.fullDesc;
+      document.getElementById('modal-point').textContent = data.point;
+      
+      const modal = document.getElementById('topic-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeTopicModal() {
+      const modal = document.getElementById('topic-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('close-modal-btn').addEventListener('click', closeTopicModal);
+    document.getElementById('modal-confirm-btn').addEventListener('click', closeTopicModal);
+    document.getElementById('topic-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'topic-modal') closeTopicModal();
+    });
+
+    // 3. 인터랙티브 수심 시뮬레이터 로직
+    const depthStages = [
+      {
+        maxDepth: 200,
+        zone: '표해수층 (0~200m)',
+        bg: 'linear-gradient(180deg, #0284C7 0%, #0369A1 100%)',
+        glowColor: 'rgba(224, 242, 254, 0.45)',
+        creature: '흰동가리 & 산호초 군락',
+        light: '90%',
+        temp: '24°C',
+        desc: '따뜻한 햇빛이 풍부하게 들어와 광합성이 활발히 일어나며, 전체 해양 생물의 약 90%가 살아가는 풍요로운 구역입니다.',
+        svg: `<svg viewBox="0 0 100 100" class="w-24 h-24 drop-shadow-[0_0_12px_rgba(255,255,255,0.5)]">
+                <path d="M22 50C35 32 62 32 76 50C62 68 35 68 22 50Z" fill="#FB923C"/>
+                <path d="M74 50L88 38V62L74 50Z" fill="#FB923C"/>
+                <path d="M44 35V65M58 37V63" stroke="#FFFFFF" stroke-width="5"/>
+                <circle cx="34" cy="46" r="3" fill="#0F172A"/>
+              </svg>`
+      },
+      {
+        maxDepth: 1000,
+        zone: '중층 · 박광층 (200~1,000m)',
+        bg: 'linear-gradient(180deg, #1E3A8A 0%, #172554 100%)',
+        glowColor: 'rgba(56, 189, 248, 0.35)',
+        creature: '향유고래 & 샛비늘치',
+        light: '1%',
+        temp: '8°C',
+        desc: '햇빛이 희미하게만 도달하는 황혼의 구역입니다. 광합성은 불가능하며, 심해로 잠수해 사냥하는 향유고래와 발광 어류가 나타납니다.',
+        svg: `<svg viewBox="0 0 100 100" class="w-24 h-24 drop-shadow-[0_0_15px_rgba(56,189,248,0.6)]">
+                <path d="M15 48C15 35 45 32 72 44L88 35L83 50L88 65L72 56C50 65 20 62 15 48Z" fill="#38BDF8"/>
+                <circle cx="28" cy="46" r="2.5" fill="#0F172A"/>
+              </svg>`
+      },
+      {
+        maxDepth: 4000,
+        zone: '점심해층 (1,000~4,000m)',
+        bg: 'linear-gradient(180deg, #0F172A 0%, #090D16 100%)',
+        glowColor: 'rgba(45, 212, 191, 0.45)',
+        creature: '초롱아귀 & 대왕오징어',
+        light: '0%',
+        temp: '2°C',
+        desc: '완전한 암흑과 엄청난 수압이 지배하는 세계입니다. 초롱아귀는 머리 위 발광 기관으로 먹이를 유인해 사냥합니다.',
+        svg: `<svg viewBox="0 0 100 100" class="w-24 h-24">
+                <circle cx="52" cy="54" r="22" fill="#1E293B" stroke="#38BDF8" stroke-width="1.5"/>
+                <path d="M46 33C42 20 28 20 26 28" stroke="#94A3B8" stroke-width="2" fill="none"/>
+                <circle cx="26" cy="29" r="5" fill="#2DD4BF" class="animate-pulse"/>
+                <path d="M32 54H46M36 50L39 54L42 50" stroke="#F8FAFC" stroke-width="1.8"/>
+              </svg>`
+      },
+      {
+        maxDepth: 6000,
+        zone: '심해저 · 심연 (4,000m~)',
+        bg: 'linear-gradient(180deg, #050811 0%, #02040A 100%)',
+        glowColor: 'rgba(129, 140, 248, 0.4)',
+        creature: '심해 해파리 & 열수구 생물',
+        light: '0%',
+        temp: '1°C',
+        desc: '지구에서 가장 깊은 심연 구역입니다. 600기압이 넘는 극한 압력 속에서도 신비로운 발광 해파리와 심해 생물들이 살아갑니다.',
+        svg: `<svg viewBox="0 0 100 100" class="w-24 h-24 drop-shadow-[0_0_18px_rgba(129,140,248,0.8)]">
+                <path d="M28 48C28 30 72 30 72 48H28Z" fill="#818CF8"/>
+                <path d="M36 48C34 62 38 72 35 82M50 48C50 64 48 74 50 85M64 48C66 62 62 72 65 82" stroke="#A5B4FC" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>`
+      }
+    ];
+
+    function updateDepthSimulator(depth) {
+      const d = parseInt(depth, 10);
+      document.getElementById('depth-display').textContent = d.toLocaleString();
+      document.getElementById('depth-range').value = d;
+
+      // 수압 계산 (10m당 약 1기압 증가 + 대기압 1기압)
+      const atm = Math.max(1, Math.round(d / 10) + 1);
+      document.getElementById('stat-pressure').textContent = `${atm.toLocaleString()} atm`;
+
+      // 수심 단계 찾기
+      const stage = depthStages.find(s => d <= s.maxDepth) || depthStages[depthStages.length - 1];
+
+      document.getElementById('probe-screen').style.background = stage.bg;
+      document.getElementById('probe-glow').style.background = stage.glowColor;
+      document.getElementById('zone-badge').textContent = stage.zone.split(' ')[0];
+      document.getElementById('creature-name').textContent = stage.creature;
+      document.getElementById('stat-light').textContent = stage.light;
+      document.getElementById('stat-temp').textContent = stage.temp;
+      document.getElementById('probe-desc').textContent = stage.desc;
+      document.getElementById('creature-svg').innerHTML = stage.svg;
+
+      // 프리셋 버튼 활성화 표시 업데이트
+      document.querySelectorAll('.depth-preset-btn').forEach(btn => {
+        const btnDepth = parseInt(btn.dataset.depth, 10);
+        const isMatch = (d <= 200 && btnDepth === 10) ||
+                        (d > 200 && d <= 1000 && btnDepth === 500) ||
+                        (d > 1000 && d <= 4000 && btnDepth === 2000) ||
+                        (d > 4000 && btnDepth === 6000);
+        if (isMatch) {
+          btn.classList.add('border-sky-400', 'bg-sky-400/20', 'text-white');
+          btn.classList.remove('border-white/15', 'bg-white/5', 'text-slate-300');
+        } else {
+          btn.classList.remove('border-sky-400', 'bg-sky-400/20', 'text-white');
+          btn.classList.add('border-white/15', 'bg-white/5', 'text-slate-300');
+        }
+      });
+    }
+
+    // 슬라이더 & 버튼 이벤트 연결
+    document.getElementById('depth-range').addEventListener('input', (e) => {
+      updateDepthSimulator(e.target.value);
+    });
+
+    document.querySelectorAll('.depth-preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        updateDepthSimulator(btn.dataset.depth);
+      });
+    });
+
+    // 4. 해양 보호 서약 카운터 인터랙션
+    let pledgeCount = 128;
+    let hasPledged = false;
+    document.getElementById('pledge-btn').addEventListener('click', () => {
+      if (!hasPledged) {
+        pledgeCount += 1;
+        hasPledged = true;
+        document.getElementById('pledge-count').textContent = `${pledgeCount}명 참여중`;
+        document.getElementById('pledge-msg').classList.remove('hidden');
+      }
+    });
+
+    // 5. 모바일 메뉴 토글
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    // 6. 스크롤 등장 애니메이션 (Intersection Observer)
+    function initScrollReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+
+    // 초기화 실행
+    window.addEventListener('DOMContentLoaded', () => {
+      createPlanktonParticles();
+      renderTopics();
+      updateDepthSimulator(10);
+      initScrollReveal();
+    });
+  </script>
+</body>
+</html>
